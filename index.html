@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна 2 — Розпізнавання (Евклідова норма)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="script.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f7f7f7; margin:0; padding:20px; }
+    h1 { color:#2c3e50; margin-bottom:12px; }
+    .container { display:flex; flex-wrap:wrap; gap:20px; }
+    .left, .right { flex:1; min-width:320px; background:white; padding:16px; border-radius:10px; box-shadow:0 0 8px rgba(0,0,0,0.08); }
+    img, canvas { max-width:100%; border:1px solid #ccc; margin-top:8px; display:block; }
+    pre { background:#fafafa; padding:10px; border-radius:8px; overflow-x:auto; }
+    input[type="file"] { display:block; margin-bottom:6px; }
+    button { background:#3498db; color:white; border:none; padding:8px 12px; border-radius:8px; cursor:pointer; }
+    button:hover { background:#2980b9; }
+    .templates { display:grid; grid-template-columns: repeat(2,1fr); gap:10px; margin-top:10px;}
+    .template-card { border:1px solid #eee; padding:8px; border-radius:8px; background:#fcfcfc; }
+    .small-img { width:100%; height:auto; max-height:120px; object-fit:contain; }
+    .distance-list { margin-top:10px; }
+    .result { margin-top:12px; font-weight:700; }
+  </style>
+</head>
+<body>
+  <h1>Лабораторна 2 — Розпізнавання (Евклідова норма)</h1>
+  <div class="container">
+    <div class="left">
+      <h3>1. Еталони (завантажити до 4 образів)</h3>
+      <div id="templatesInputs">
+        <!-- генеруються скриптом: 4 поля для еталонів -->
+      </div>
+      <div class="templates" id="templatesList">
+        <!-- тут відображаються збережені еталони -->
+      </div>
+
+      <hr>
+
+      <h3>2. Невідомий образ</h3>
+      <input type="file" id="fileInput" accept="image/*">
+      <button id="processBtn">Обробити невідомий образ</button>
+
+      <h4>Оригінальне зображення</h4>
+      <img id="original" alt="оригінальне зображення">
+
+      <h4>Бінаризоване зображення (5×5 сітка)</h4>
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <div class="right">
+      <h3>Абсолютний вектор ознак (невідомого)</h3>
+      <pre id="features">-</pre>
+
+      <h3>Нормований вектор ознак (невідомого)</h3>
+      <pre id="normVector">-</pre>
+
+      <h3>Графік ознак (абсолютні)</h3>
+      <canvas id="chart" width="400" height="200"></canvas>
+
+      <h3>Відстані до еталонів (Евклідова)</h3>
+      <div id="distances" class="distance-list">-</div>
+
+      <div id="classification" class="result"></div>
+    </div>
+  </div>
+</body>
+</html>
